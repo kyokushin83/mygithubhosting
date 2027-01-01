@@ -5,12 +5,39 @@
 'use strict';
 const fields=['entry.294069674','entry.1123914403','entry.1431195451','entry.1769975524','entry.1182150823','entry.1377240321','entry.1118304390','entry.1041043247','entry.447422740','entry.513502230','entry.758706583','entry.1180554772','entry.1958563146','entry.547675959','entry.1483355438','entry.1272920887','entry.504992745','entry.506784021','entry.382734268','entry.14190698','entry.1611608504','entry.1060487041','entry.928749655','entry.826142664','entry.2033621600','entry.494733475','entry.2008065276','entry.36695350','entry.737398266','entry.1414763632','entry.2020114014','entry.1912893164','entry.831152354','entry.897839106','entry.11277296'];
 const prefill='https://docs.google.com/forms/d/e/1FAIpQLSeiGNGdA0Fh4_gE0-lvam8Ji4TQ4eq_mbH38uvGTNPvuNtD3Q/viewform?usp=pp_url';
-const qs=new URLSearchParams(location.hash.slice(1)),person=(qs.get('name')||'').trim(),store=(qs.get('store')||'').trim(),rate=Number(qs.get('rate'))||0,id=qs.get('id')||'',valid=person.length>0&&person.length<=60&&store.length>0&&store.length<=80&&id.length>0&&id.length<=100;
+let qs,person,store,rate,id,valid,draft='',lastHash;
 const app=document.querySelector('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),current=today.slice(0,7),days=m=>new Date(Date.UTC(Number(m.slice(0,4)),Number(m.slice(5)),0)).getUTCDate(),dt=(m,d)=>m+'-'+String(d).padStart(2,'0'),hm=n=>Math.floor(n/60)+'시간 '+n%60+'분',hh=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 let month=current,vals=[],selected=0,lateOpen=false;
-function key(){return 'psstaff-v1:'+id+':'+month}
-function load(){selected=0;lateOpen=false;vals=Array(days(month)).fill(0);try{const saved=JSON.parse(localStorage.getItem(key())||'null');if(Array.isArray(saved)&&saved.length===vals.length&&saved.every(x=>Number.isInteger(x)&&x>=0&&x<=1440))vals=saved}catch{};render()}
-function persist(){try{localStorage.setItem(key(),JSON.stringify(vals))}catch{}}
+function hydrateLink(){
+ if(lastHash===location.hash)return;
+ lastHash=location.hash;
+ qs=new URLSearchParams(lastHash.slice(1));
+ person=(qs.get('name')||'').trim();store=(qs.get('store')||'').trim();
+ rate=Number(qs.get('rate'))||0;id=qs.get('id')||'';
+ draft=qs.get('draft')||'';
+ valid=person.length>0&&person.length<=60&&store.length>0&&store.length<=80&&id.length>0&&id.length<=100&&(!draft||/^[a-z0-9]{8,64}$/.test(draft));
+ month=current;
+ load();
+}
+function legacyKey(target){return 'psstaff-v1:'+id+':'+target}
+function historyKey(target){return 'psstaff-history-v1:'+id+':'+target}
+function key(){return draft?'psstaff-v2:'+id+':'+draft+':'+month:legacyKey(month)}
+function readMinutes(storageKey,target){
+ if(!valid)return null;
+ try{
+  const values=JSON.parse(localStorage.getItem(storageKey)||'null');
+  if(Array.isArray(values)&&values.length===days(target)&&values.every(x=>Number.isInteger(x)&&x>=0&&x<=1440))return values;
+ }catch{}
+ return null;
+}
+function load(){selected=0;lateOpen=false;vals=readMinutes(key(),month)||Array(days(month)).fill(0);render()}
+function persist(){
+ try{
+  const saved=JSON.stringify(vals);
+  localStorage.setItem(key(),saved);
+  localStorage.setItem(historyKey(month),saved);
+ }catch{}
+}
 function move(n){let t=new Date(month+'-01T00:00:00Z');t.setUTCMonth(t.getUTCMonth()+n);let m=t.toISOString().slice(0,7);if(m<=current&&m>='2024-01'){month=m;load()}}
 function pick(d){if(dt(month,d)<=closedThrough(month))return;selected=d;render();document.querySelector('.edit').scrollIntoView({block:'nearest',behavior:'smooth'})}
 function setMinutes(n){if(!selected||!Number.isInteger(n)||n<0||n>1440||(dt(month,selected)>today||dt(month,selected)<=closedThrough(month)))return;vals[selected-1]=n;persist();selected=0;render()}
@@ -42,7 +69,7 @@ function openForm(values){
  location.href=prefill+'&'+params.toString();
 }
 function fallback(){if(selected&&!saveDay())return;const {cutoff,values,total}=calendarEntries();if(!cutoff||total)openForm(entries(month,values,Boolean(cutoff)))}
-function lateKey(previous){return 'psstaff-late-v1:'+id+':'+previous}
+function lateKey(previous){return draft?'psstaff-late-v2:'+id+':'+draft+':'+previous:'psstaff-late-v1:'+id+':'+previous}
 function loadLate(previous){
  try{
   const saved=JSON.parse(localStorage.getItem(lateKey(previous))||'null');
@@ -87,7 +114,10 @@ function lateEditor(previous){
 }
 function shift(d,n){const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
 function prevMonth(m){let t=new Date(m+'-01T00:00:00Z');t.setUTCMonth(t.getUTCMonth()-1);return t.toISOString().slice(0,7)}
-function localPrevious(){try{let p=prevMonth(month),a=JSON.parse(localStorage.getItem('psstaff-v1:'+id+':'+p)||'null');return Array.isArray(a)&&a.length===days(p)&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=1440)?a:null}catch{return null}}
+function localPrevious(){
+ const previous=prevMonth(month);
+ return readMinutes(historyKey(previous),previous)||readMinutes(legacyKey(previous),previous);
+}
 function money(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
 function validDate(date){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return false;
@@ -158,5 +188,7 @@ function localEstimate(){
 }
 
 function render(){if(!valid){app.innerHTML='<header><b>PETSTATION</b><small>근무시간</small></header><div class="panel"><h1>직원 전용 달력</h1><p>관리자가 발급한 본인 전용 링크로 접속해주세요.</p></div>';return}const estimate=localEstimate(),currentWeeks=recognizedWeeks(month),cutoff=closedThrough(month);let offset=(new Date(month+'-01T00:00:00Z').getUTCDay()+6)%7,cal=['월','화','수','목','금','토','일'].map(x=>'<div class="weekday">'+x+'</div>').join('')+'<div></div>'.repeat(offset);for(let i=1;i<=vals.length;i++){let v=vals[i-1],d=dt(month,i);cal+='<button class="day '+(v?'has ':'')+(d===today?'today ':'')+(recognizedDay(d,currentWeeks)?'confirmed-week ':'')+(selected===i?'sel':'')+'" '+((d>today||d<=cutoff)?'disabled':'')+' onclick="pick('+i+')"><span>'+i+'</span><small>'+(v?hh(v):'—')+'</small></button>'}let ed=selected?'<div class="edit"><b>'+Number(month.slice(5))+'월 '+selected+'일 근무시간</b><div class="quick">'+[0,240,360,480,540].map(v=>'<button onclick="setMinutes('+v+')">'+(v===0?'휴무':v/60+'시간')+'</button>').join('')+'</div><div class="inputrow"><input id="h" type="number" inputmode="numeric" min="0" max="24" value="'+Math.floor(vals[selected-1]/60)+'">시간<input id="m" type="number" min="0" max="59" inputmode="numeric" value="'+vals[selected-1]%60+'">분<button class="primary" onclick="saveDay()">입력</button></div></div>':'';app.innerHTML='<header><b>PETSTATION</b><small>직원 근무시간</small></header><h1>'+esc(person)+'님</h1><p>'+esc(store)+(rate>0?' · 시급 '+Math.round(rate).toLocaleString('ko-KR')+'원':'')+'</p>'+estimate.summary+'<div class="panel"><div class="month"><button onclick="move(-1)" aria-label="이전 달">‹</button><strong>'+month.slice(0,4)+'년 '+Number(month.slice(5))+'월</strong><button onclick="move(1)" '+(month===current?'disabled':'')+' aria-label="다음 달">›</button></div><div class="calendar">'+cal+'</div>'+ed+'<p class="sub">근무한 날짜를 눌러 휴게시간을 제외한 실근무시간을 입력하세요.</p>'+(cutoff?'<p class="sub">'+esc(cutoff)+'까지 최종 승인되어 수정할 수 없습니다.</p>':'')+'</div><div class="panel"><div class="summary"><div><small>총 근무시간</small><strong>'+hm(vals.reduce((a,b)=>a+b,0))+'</strong></div><div><small>근무일수</small><strong>'+vals.filter(v=>v>0).length+'일</strong></div></div><p class="sub">입력한 시간은 이 기기에 임시 저장됩니다. 한 달 근무를 모두 입력한 뒤 제출하세요.</p></div>'+previousPayment()+estimate.weeks+'<div class="notice">제출 완료 화면이 표시되면 정상 접수된 것입니다. 공용 기기를 사용하거나 링크를 다른 사람에게 전달하지 마세요.</div><p class="sub"><button onclick="fallback()" style="padding:6px 10px;font-size:12px">제출이 안 될 때</button></p><div class="foot"><span>월별 한 번 제출</span><button class="primary" onclick="submit()">'+(cutoff?'누락 근무 제출':'근무시간 제출')+'</button></div>'}
-load();
+hydrateLink();
+window.addEventListener('hashchange',hydrateLink);
+window.addEventListener('pageshow',hydrateLink);
 </script></body></html>
