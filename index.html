@@ -19,6 +19,7 @@ function hydrateLink(){
  draft=qs.get('draft')||'';
  workHistory=readRegisteredWork();
  valid=person.length>0&&person.length<=60&&store.length>0&&store.length<=80&&id.length>0&&id.length<=100&&(!draft||/^[a-z0-9]{8,64}$/.test(draft));
+ document.title=valid?'펫스테이션 근무 달력 · '+person:'펫스테이션 근무 달력';
  const requested=qs.get('entryMonth');
  month=/^\d{4}-(0[1-9]|1[0-2])$/.test(requested||'')&&requested>='2024-01'&&requested<=current?requested:current;
  load();
