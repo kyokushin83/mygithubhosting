@@ -21,7 +21,7 @@ function hydrateLink(){
 }
 function legacyKey(target){return 'psstaff-v1:'+id+':'+target}
 function historyKey(target){return 'psstaff-history-v1:'+id+':'+target}
-function key(){return draft?'psstaff-v2:'+id+':'+draft+':'+month:legacyKey(month)}
+function key(target=month){return draft?'psstaff-v2:'+id+':'+draft+':'+target:legacyKey(target)}
 function readMinutes(storageKey,target){
  if(!valid)return null;
  try{
@@ -35,7 +35,7 @@ function persist(){
  try{
   const saved=JSON.stringify(vals);
   localStorage.setItem(key(),saved);
-  localStorage.setItem(historyKey(month),saved);
+  if(!draft)localStorage.setItem(historyKey(month),saved);
  }catch{}
 }
 function move(n){let t=new Date(month+'-01T00:00:00Z');t.setUTCMonth(t.getUTCMonth()+n);let m=t.toISOString().slice(0,7);if(m<=current&&m>='2024-01'){month=m;load()}}
@@ -114,9 +114,17 @@ function lateEditor(previous){
 }
 function shift(d,n){const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
 function prevMonth(m){let t=new Date(m+'-01T00:00:00Z');t.setUTCMonth(t.getUTCMonth()-1);return t.toISOString().slice(0,7)}
+function previousApproved(previous){
+ if(qs.get('approvedMonth')!==previous)return null;
+ const cutoff=closedThrough(previous),encoded=qs.get('approvedMinutes');
+ if(!cutoff||!encoded)return null;
+ const minutes=encoded.split('.').map(value=>/^[0-9a-z]{1,3}$/.test(value)?parseInt(value,36):NaN);
+ return minutes.length===days(previous)&&minutes.every((value,index)=>Number.isInteger(value)&&value>=0&&value<=1440&&(!value||dt(previous,index+1)<=cutoff))?minutes:null;
+}
 function localPrevious(){
  const previous=prevMonth(month);
- return readMinutes(historyKey(previous),previous)||readMinutes(legacyKey(previous),previous);
+ return previousApproved(previous)||(draft?readMinutes(key(previous),previous):
+  readMinutes(historyKey(previous),previous)||readMinutes(legacyKey(previous),previous));
 }
 function money(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
 function validDate(date){
@@ -137,15 +145,16 @@ function recognizedWeeks(payMonth){
 function recognizedDay(date,weeks){return weeks.some(end=>date>=shift(end,-6)&&date<=end)}
 function previousCalendar(previous,weeks){
  const hours=localPrevious();
- if(!hours&&!weeks.length)return '<p class="sub">이 기기에 저장된 전월 근무 입력이 없습니다.</p>';
+ if(!hours&&!weeks.length)return '<p class="sub">이 링크에 표시할 전월 근무 기록이 없습니다.</p>';
  const offset=(new Date(previous+'-01T00:00:00Z').getUTCDay()+6)%7;
  let cells=['월','화','수','목','금','토','일'].map(day=>'<div class="weekday">'+day+'</div>').join('')+'<div></div>'.repeat(offset);
  for(let i=1;i<=days(previous);i++){
   const value=hours?.[i-1],marked=recognizedDay(dt(previous,i),weeks);
   cells+='<div class="day'+(value?' has':'')+(marked?' confirmed-week':'')+'"'+(marked?' title="실제 인정된 주휴 주차"':'')+'><span>'+i+'</span><small>'+(value?hh(value):'—')+'</small></div>';
  }
- return '<details class="history-calendar" open><summary>'+Number(previous.slice(5))+'월 근무 달력</summary>'+
-  (!hours?'<p class="sub">이 기기에 저장된 전월 근무 입력이 없습니다.</p>':'')+
+ const approved=Boolean(previousApproved(previous));
+ return '<details class="history-calendar"'+(draft?'':' open')+'><summary>'+Number(previous.slice(5))+'월 '+(approved?'확정 근무 달력':'근무 달력')+'</summary>'+
+  (!hours?'<p class="sub">이 링크에 표시할 전월 근무시간이 없습니다.</p>':'')+
   '<div class="calendar">'+cells+'</div></details>';
 }
 function previousPayment(){
