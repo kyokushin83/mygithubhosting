@@ -1,22 +1,26 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>펫스테이션 근무 달력</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#20352a;font:16px system-ui,-apple-system,"Malgun Gothic",sans-serif}main{max-width:600px;margin:auto;padding:18px 14px 108px}header{display:flex;justify-content:space-between;align-items:center;padding:4px 0 14px;border-bottom:1px solid #dce6de}header b{font-size:20px;color:#184c32}header small{color:#687b6e}h1{margin:22px 0 7px;font-size:26px;letter-spacing:-.8px}p{line-height:1.55;margin:4px 0;color:#64756a}.panel{background:#fff;border:1px solid #dce6df;border-radius:17px;margin:15px 0;padding:15px;box-shadow:0 3px 10px #243b2810}.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.month strong{font-size:21px}button,input{font:inherit}button{cursor:pointer;border:1px solid #ccded1;background:white;color:#205c3a;border-radius:11px;padding:10px 14px;font-weight:650}button:disabled{opacity:.4;cursor:default}.primary{background:#216b45;color:white;border-color:#216b45}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.weekday{text-align:center;color:#75877a;font-size:12px;padding:6px 0}.day{min-width:0;height:63px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#25382d;font-weight:500;border-color:#e3eae4}.day small{font-size:12px;margin-top:5px;color:#839289}.day.has{background:#e5f3e8;border-color:#b5d8bc;color:#216741;font-weight:750}.day.has small{color:#216741;font-weight:700}.day.today{border:2px solid #216b45}.day.sel{outline:2px solid #216b45;outline-offset:-2px;background:#e5f3e8}.edit{background:#eff6ee;border:1px solid #cce1cd;border-radius:13px;padding:12px;margin-top:15px}.edit b{display:block;margin-bottom:12px}.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.quick button{font-size:14px;padding:10px 3px}.inputrow{margin-top:12px;display:flex;align-items:center;gap:6px}.inputrow input{width:64px;border:1px solid #c5d4c9;border-radius:9px;padding:10px 7px;text-align:center;font-size:18px;min-width:0}.inputrow button{margin-left:auto;padding:11px 13px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summary div{background:#eef5ee;border-radius:12px;padding:14px}.summary small{display:block;color:#687e6e;font-size:13px}.summary strong{display:block;font-size:22px;margin-top:4px}.sub{font-size:13px;color:#728478;margin-top:10px}.foot{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:9px;padding:12px max(14px,calc((100vw - 572px)/2));padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid #d5e3d8;background:#fff;box-shadow:0 -4px 12px #25432c0a}.foot button{flex:1;padding:15px;font-size:17px}.foot span{font-size:12px;color:#647569}.error{color:#8f3426;background:#fff1e8;padding:14px;border-radius:12px}.notice{background:#fff7e3;color:#725b27;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}caption{font-size:13px}@media(max-width:350px){.day{height:56px}.panel{padding:11px}.calendar{gap:3px}.day small{font-size:11px}}
-.confirmed-week{outline:2px solid #216748;outline-offset:-2px}.history-calendar{margin-top:12px}.history-calendar summary{cursor:pointer;font-weight:650}.history-calendar .day{height:50px}.history-calendar .calendar{margin-top:8px}.history-calendar .inputrow{flex-wrap:wrap}.history-calendar .inputrow select{font:inherit;color:inherit}h2{font-size:18px;margin:0 0 13px}.weekrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e3ebe4;padding:11px 0;gap:8px;font-size:14px}.weekrow:last-child{border:0}.weekrow small{display:block;margin-top:4px;color:#6e8174}.summary strong{font-size:19px}</style></head><body><main id="app"></main><form method="post" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSeiGNGdA0Fh4_gE0-lvam8Ji4TQ4eq_mbH38uvGTNPvuNtD3Q/formResponse" id="send" hidden></form><script src="/petstation-management/staff-pay-estimate.js?v=1"></script><script>
+.confirmed-week{outline:2px solid #216748;outline-offset:-2px}.history-calendar{margin-top:12px}.history-calendar summary{cursor:pointer;font-weight:650}.history-calendar .day{height:50px}.history-calendar .calendar{margin-top:8px}h2{font-size:18px;margin:0 0 13px}.weekrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e3ebe4;padding:11px 0;gap:8px;font-size:14px}.weekrow:last-child{border:0}.weekrow small{display:block;margin-top:4px;color:#6e8174}.summary strong{font-size:19px}</style></head><body><main id="app"></main><form method="post" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSeiGNGdA0Fh4_gE0-lvam8Ji4TQ4eq_mbH38uvGTNPvuNtD3Q/formResponse" id="send" hidden></form><script src="/petstation-management/staff-pay-estimate.js?v=1"></script><script>
 'use strict';
 const fields=['entry.294069674','entry.1123914403','entry.1431195451','entry.1769975524','entry.1182150823','entry.1377240321','entry.1118304390','entry.1041043247','entry.447422740','entry.513502230','entry.758706583','entry.1180554772','entry.1958563146','entry.547675959','entry.1483355438','entry.1272920887','entry.504992745','entry.506784021','entry.382734268','entry.14190698','entry.1611608504','entry.1060487041','entry.928749655','entry.826142664','entry.2033621600','entry.494733475','entry.2008065276','entry.36695350','entry.737398266','entry.1414763632','entry.2020114014','entry.1912893164','entry.831152354','entry.897839106','entry.11277296'];
 const prefill='https://docs.google.com/forms/d/e/1FAIpQLSeiGNGdA0Fh4_gE0-lvam8Ji4TQ4eq_mbH38uvGTNPvuNtD3Q/viewform?usp=pp_url';
-let qs,person,store,rate,id,valid,draft='',lastHash;
-const app=document.querySelector('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),current=today.slice(0,7),days=m=>new Date(Date.UTC(Number(m.slice(0,4)),Number(m.slice(5)),0)).getUTCDate(),dt=(m,d)=>m+'-'+String(d).padStart(2,'0'),hm=n=>Math.floor(n/60)+'시간 '+n%60+'분',hh=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
-let month=current,vals=[],selected=0,lateOpen='';
+let qs,person,store,rate,id,valid,draft='',lastHash,workHistory;
+const app=document.querySelector('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),seoulDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}),days=m=>new Date(Date.UTC(Number(m.slice(0,4)),Number(m.slice(5)),0)).getUTCDate(),dt=(m,d)=>m+'-'+String(d).padStart(2,'0'),hm=n=>Math.floor(n/60)+'시간 '+n%60+'분',hh=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+let today,current,month,vals=[],selected=0;
 function hydrateLink(){
- if(lastHash===location.hash)return;
+ const date=seoulDate.format(new Date());
+ if(lastHash===location.hash&&today===date)return;
+ today=date;current=today.slice(0,7);
  lastHash=location.hash;
  qs=new URLSearchParams(lastHash.slice(1));
  person=(qs.get('name')||'').trim();store=(qs.get('store')||'').trim();
  rate=Number(qs.get('rate'))||0;id=qs.get('id')||'';
  draft=qs.get('draft')||'';
+ workHistory=readRegisteredWork();
  valid=person.length>0&&person.length<=60&&store.length>0&&store.length<=80&&id.length>0&&id.length<=100&&(!draft||/^[a-z0-9]{8,64}$/.test(draft));
- month=current;
+ const requested=qs.get('entryMonth');
+ month=/^\d{4}-(0[1-9]|1[0-2])$/.test(requested||'')&&requested>='2024-01'&&requested<=current?requested:current;
  load();
 }
 function legacyKey(target){return 'psstaff-v1:'+id+':'+target}
@@ -30,7 +34,13 @@ function readMinutes(storageKey,target){
  }catch{}
  return null;
 }
-function load(){selected=0;lateOpen='';vals=readMinutes(key(),month)||Array(days(month)).fill(0);render()}
+function load(){
+ selected=0;
+ const late=supplementMonth(month);
+ const stored=readMinutes(key(),month)||(late?readMinutes(lateKey(month),month):null);
+ vals=Array.from({length:days(month)},(_,index)=>editableDay(month,index+1)?stored?.[index]||0:0);
+ render();
+}
 function persist(){
  try{
   const saved=JSON.stringify(vals);
@@ -39,8 +49,19 @@ function persist(){
  }catch{}
 }
 function move(n){let t=new Date(month+'-01T00:00:00Z');t.setUTCMonth(t.getUTCMonth()+n);let m=t.toISOString().slice(0,7);if(m<=current&&m>='2024-01'){month=m;load()}}
-function pick(d){if(dt(month,d)<=closedThrough(month))return;selected=d;render();document.querySelector('.edit').scrollIntoView({block:'nearest',behavior:'smooth'})}
-function setMinutes(n){if(!selected||!Number.isInteger(n)||n<0||n>1440||(dt(month,selected)>today||dt(month,selected)<=closedThrough(month)))return;vals[selected-1]=n;persist();selected=0;render()}
+function recordedMinutes(target){return workHistory.get(target)||previousApproved(target)}
+function supplementMonth(target){return target<current&&Boolean(closedThrough(target)||recordedMinutes(target))}
+function editableDay(target,day){
+ const date=dt(target,day);
+ return day>=1&&day<=days(target)&&date<=today&&date>closedThrough(target)&&!recordedMinutes(target)?.[day-1];
+}
+function openCalendarDay(target,day){
+ if(!editableDay(target,day))return;
+ if(month!==target){month=target;load()}
+ pick(day);
+}
+function pick(d){if(!editableDay(month,d))return;selected=d;render();document.querySelector('.edit').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function setMinutes(n){if(!selected||!Number.isInteger(n)||n<0||n>1440||!editableDay(month,selected))return;vals[selected-1]=n;persist();selected=0;render()}
 function saveDay(){let h=Number(document.querySelector('#h').value),m=Number(document.querySelector('#m').value);if(!Number.isInteger(h)||!Number.isInteger(m)||h<0||m<0||m>=60||h*60+m>1440){alert('근무시간을 확인해주세요.');return false}setMinutes(h*60+m);return true}
 function entries(monthToSend=month,minutes=vals,late=false){
  const note=(late?'전월 미지급 근무':'직원 달력 입력')+' | 직원ID '+id;
@@ -52,76 +73,24 @@ function sendEntries(values){
  form.submit();
 }
 function calendarEntries(){
- const cutoff=closedThrough(month);
- const values=cutoff?vals.map((value,index)=>dt(month,index+1)>cutoff?value:0):vals;
- return {cutoff,values,total:values.reduce((sum,value)=>sum+value,0)};
+ const late=supplementMonth(month);
+ const values=vals.map((value,index)=>editableDay(month,index+1)?value:0);
+ return {late,values,total:values.reduce((sum,value)=>sum+value,0)};
 }
 function submit(){
  if(selected&&!saveDay())return;
- const {cutoff,values,total}=calendarEntries();
- if(cutoff&&!total){alert('최종 승인일 이후의 누락 근무시간을 입력해주세요.');return}
- if(!confirm(month+' '+(cutoff?'누락 근무':'근무')+' '+hm(total)+'을 제출할까요?'))return;
- sendEntries(entries(month,values,Boolean(cutoff)));
+ const {late,values,total}=calendarEntries();
+ if(late&&!total){alert('달력에서 추가 근무시간을 입력해주세요.');return}
+ if(!confirm(month+' '+(late?'추가 근무':'근무')+' '+hm(total)+'을 제출할까요?'))return;
+ sendEntries(entries(month,values,late));
 }
 function openForm(values){
  const params=new URLSearchParams();
  values.forEach((value,i)=>{if(value!=='')params.set(fields[i],value)});
  location.href=prefill+'&'+params.toString();
 }
-function fallback(){if(selected&&!saveDay())return;const {cutoff,values,total}=calendarEntries();if(!cutoff||total)openForm(entries(month,values,Boolean(cutoff)))}
+function fallback(){if(selected&&!saveDay())return;const {late,values,total}=calendarEntries();if(!late||total)openForm(entries(month,values,late))}
 function lateKey(previous){return draft?'psstaff-late-v2:'+id+':'+draft+':'+previous:'psstaff-late-v1:'+id+':'+previous}
-function loadLate(previous){
- try{
-  const saved=JSON.parse(localStorage.getItem(lateKey(previous))||'null');
-  if(Array.isArray(saved)&&saved.length===days(previous)&&saved.every(v=>Number.isInteger(v)&&v>=0&&v<=1440))return saved;
- }catch{}
- return Array(days(previous)).fill(0);
-}
-function saveLate(previous,values){
- try{localStorage.setItem(lateKey(previous),JSON.stringify(values))}catch{alert('이 기기에서 근무시간을 저장할 수 없습니다.');return}
- render();
-}
-function editLate(day){
- if(!lateOpen)return;
- const previous=lateOpen,values=loadLate(previous);
- if(day){
-  values[day-1]=0;saveLate(previous,values);return;
- }
- const input=id=>document.querySelector('#'+id).value;
- const date=Number(input('lateDay')),h=Number(input('lateHours')),m=Number(input('lateMinutes'));
- if(!Number.isInteger(date)||date<1||date>values.length||dt(previous,date)<=closedThrough(previous)||registeredWork().get(previous)?.[date-1]||!Number.isInteger(h)||h<0||!Number.isInteger(m)||m<0||m>=60||h*60+m<1||h*60+m>1440){
-  alert('근무일과 실근무시간을 확인해주세요.');return;
- }
- values[date-1]=h*60+m;
- saveLate(previous,values);
-}
-function submitLate(fallback=false){
- if(!lateOpen)return;
- const previous=lateOpen,values=availableLate(previous),total=values.reduce((sum,value)=>sum+value,0);
- if(!total){alert('전월 누락 근무시간을 입력해주세요.');return}
- if(!confirm(previous+' 누락 근무 '+hm(total)+'을 제출할까요?'))return;
- const data=entries(previous,values,true);
- if(fallback)openForm(data);else sendEntries(data);
-}
-function availableLate(previous){
- const cutoff=closedThrough(previous),registered=registeredWork().get(previous);
- return loadLate(previous).map((value,index)=>dt(previous,index+1)>cutoff&&!registered?.[index]?value:0);
-}
-function toggleLate(target){lateOpen=lateOpen===target?'':target;render()}
-function lateEditor(previous){
- const active=lateOpen===previous;
- const label=active?'입력 닫기':Number(previous.slice(5))+'월 빠진 근무 입력';
- const title='<button type="button" data-month="'+previous+'" onclick="toggleLate(this.dataset.month)">'+label+'</button>';
- if(!active)return '<p>'+title+'</p>';
- const cutoff=closedThrough(previous),values=availableLate(previous);
- const rows=values.map((value,index)=>value?'<div class="weekrow"><span>'+Number(previous.slice(5))+'월 '+(index+1)+'일 · '+hm(value)+'</span><button type="button" onclick="editLate('+(index+1)+')">삭제</button></div>':'').join('');
- const registered=registeredWork().get(previous);
- const options=values.map((_,index)=>dt(previous,index+1)>cutoff&&!registered?.[index]?'<option value="'+(index+1)+'">'+(index+1)+'일</option>':'').join('');
- if(!options)return '<div class="history-calendar">'+title+'<p class="sub">이 달의 근무가 모두 최종 승인되었습니다.</p></div>';
- return '<div class="history-calendar">'+title+(cutoff?'<p class="sub">'+esc(cutoff)+'까지 근무 승인 · 이후 누락 날짜만 입력할 수 있습니다.</p>':'<p class="sub">급여에서 빠진 근무일과 시간을 입력하세요.</p>')+
-  '<div class="inputrow"><label>근무일 <select id="lateDay">'+options+'</select></label><label><input id="lateHours" type="number" min="0" max="24" inputmode="numeric" value="0">시간</label><label><input id="lateMinutes" type="number" min="0" max="59" inputmode="numeric" value="0">분</label><button type="button" onclick="editLate()">추가</button></div>'+rows+
-  (rows?'<p><button class="primary" type="button" onclick="submitLate()">누락 근무 제출</button> <button type="button" onclick="submitLate(true)">제출이 안 될 때</button></p>':'')+'</div>';
-}
 function shift(d,n){const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
 function prevMonth(m){let t=new Date(m+'-01T00:00:00Z');t.setUTCMonth(t.getUTCMonth()-1);return t.toISOString().slice(0,7)}
 function previousApproved(previous){
@@ -131,7 +100,7 @@ function previousApproved(previous){
  const minutes=encoded.split('.').map(value=>/^[0-9a-z]{1,3}$/.test(value)?parseInt(value,36):NaN);
  return minutes.length===days(previous)&&minutes.every((value,index)=>Number.isInteger(value)&&value>=0&&value<=1440&&(!value||dt(previous,index+1)<=cutoff))?minutes:null;
 }
-function registeredWork(){
+function readRegisteredWork(){
  const records=new Map();
  for(const entry of (qs.get('registeredWork')||'').split(',').slice(0,12)){
   const [target,encoded]=entry.split(':');
@@ -142,7 +111,7 @@ function registeredWork(){
  return records;
 }
 function localPrevious(previous=prevMonth(month)){
- return registeredWork().get(previous)||previousApproved(previous)||(draft?readMinutes(key(previous),previous):
+ return workHistory.get(previous)||previousApproved(previous)||(draft?readMinutes(key(previous),previous):
   readMinutes(historyKey(previous),previous)||readMinutes(legacyKey(previous),previous));
 }
 function money(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
@@ -155,7 +124,9 @@ function closedThrough(payMonth){
  const dates=[...(qs.get('closedThroughs')||'').split(','),qs.get('closedThrough'),qs.get('paidThrough')];
  return dates.filter(date=>validDate(date)&&date.slice(0,7)===payMonth&&date<=today).sort().at(-1)||'';
 }
+function showWeekly(){return qs.get('weeklyDisplay')!=='off'}
 function recognizedWeeks(payMonth){
+ if(!showWeekly())return [];
  const through=qs.get('paidThrough');
  if(!validDate(through)||through.slice(0,7)!==payMonth||through>today||qs.get('paidWeekly')!=='yes')return [];
  return [...new Set((qs.get('paidWeeks')||'').split(','))]
@@ -169,12 +140,16 @@ function previousCalendar(previous,weeks){
  let cells=['월','화','수','목','금','토','일'].map(day=>'<div class="weekday">'+day+'</div>').join('')+'<div></div>'.repeat(offset);
  for(let i=1;i<=days(previous);i++){
   const value=hours?.[i-1],marked=recognizedDay(dt(previous,i),weeks);
-  cells+='<div class="day'+(value?' has':'')+(marked?' confirmed-week':'')+'"'+(marked?' title="실제 인정된 주휴 주차"':'')+'><span>'+i+'</span><small>'+(value?hh(value):'—')+'</small></div>';
+  const content='<span>'+i+'</span><small>'+(value?hh(value):'—')+'</small>';
+  const classes='day'+(value?' has':'')+(marked?' confirmed-week':'');
+  cells+=editableDay(previous,i)?
+   '<button type="button" class="'+classes+'" data-month="'+previous+'" data-day="'+i+'" onclick="openCalendarDay(this.dataset.month,Number(this.dataset.day))">'+content+'</button>':
+   '<div class="'+classes+'"'+(marked?' title="실제 인정된 주휴 주차"':'')+'>'+content+'</div>';
  }
- const registered=registeredWork().has(previous),approved=Boolean(previousApproved(previous));
+ const registered=workHistory.has(previous),approved=Boolean(previousApproved(previous));
  const worked=hours?.filter(Boolean).length||0,total=hours?.reduce((sum,value)=>sum+value,0)||0;
  const cutoff=closedThrough(previous);
- return '<details class="history-calendar"'+(draft&&lateOpen!==previous?'':' open')+'><summary>'+Number(previous.slice(5))+'월 '+(registered?'등록 근무 달력':approved?'확정 근무 달력':'근무 달력')+(worked?' · '+worked+'일 · '+hm(total):'')+'</summary>'+
+ return '<details class="history-calendar"'+(draft?'':' open')+'><summary>'+Number(previous.slice(5))+'월 '+(registered?'등록 근무 달력':approved?'확정 근무 달력':'근무 달력')+(worked?' · '+worked+'일 · '+hm(total):'')+'</summary>'+
   (cutoff?'<p class="sub">'+esc(cutoff)+'까지 근무 승인</p>':'')+
   (!hours?'<p class="sub">이 링크에 표시할 전월 근무시간이 없습니다.</p>':'')+
   '<div class="calendar">'+cells+'</div></details>';
@@ -182,50 +157,53 @@ function previousCalendar(previous,weeks){
 function previousPayment(){
  const previous=prevMonth(month),through=qs.get('paidThrough'),weekly=qs.get('paidWeekly');
  const confirmed=validDate(through)&&through.slice(0,7)===previous&&through<=today&&['yes','no'].includes(weekly);
- const weeks=recognizedWeeks(previous);
+ const weeks=recognizedWeeks(previous),included=showWeekly()&&confirmed&&weekly==='yes';
  return '<div class="panel"><h2>'+Number(previous.slice(5))+'월 급여 지급 확인</h2>'+
   '<div class="weekrow"><div>급여에 포함된 근무</div><strong>'+(confirmed?esc(through)+'까지':'미확인')+'</strong></div>'+
-  '<div class="weekrow"><div>주휴수당</div><strong>'+(confirmed?(weekly==='yes'?'포함':'미포함'):'미확인')+'</strong></div>'+
+  (included?'<div class="weekrow"><div>주휴수당</div><strong>포함</strong></div>':'')+
   (weeks.length?'<p class="sub">테두리: 실제 인정한 주휴 주차 · '+weeks.map(end=>shift(end,-6)+' ~ '+end).join(' / ')+'</p>':
-   confirmed&&weekly==='yes'?'<p class="sub">주휴수당은 포함되어 있으며 인정 주차 기록이 없습니다.</p>':
+   included?'<p class="sub">주휴수당은 포함되어 있으며 인정 주차 기록이 없습니다.</p>':
    !confirmed?'<p class="sub">관리자가 지급 내역을 확인한 뒤 전달한 링크에서 볼 수 있습니다.</p>':'')+
-  lateEditor(previous)+previousCalendar(previous,weeks)+'</div>';
+  previousCalendar(previous,weeks)+'</div>';
 }
 function registeredHistory(){
  const previous=prevMonth(month);
- const months=[...registeredWork().keys()].filter(target=>target!==previous).sort().reverse();
+ const months=[...workHistory.keys()].filter(target=>target!==previous&&target!==month).sort().reverse();
  if(!months.length)return '';
- return '<div class="panel"><h2>이전 등록 근무</h2>'+months.map(target=>previousCalendar(target,recognizedWeeks(target))+lateEditor(target)).join('')+'</div>';
+ return '<div class="panel"><h2>이전 등록 근무</h2>'+months.map(target=>previousCalendar(target,recognizedWeeks(target))).join('')+'</div>';
 }
-function estimateSummary(weeklyPay,notice=''){
+function estimateSummary(weeklyPay=0,notice=''){
  const enteredMinutes=vals.reduce((total,minutes)=>total+minutes,0);
  const base=rate>0?Math.round(enteredMinutes/60*rate):null;
- const total=base==null||weeklyPay==null?null:base+weeklyPay;
+ const total=base==null?null:base+weeklyPay;
  const value=amount=>amount==null?'—':money(amount);
  return '<div class="panel"><h2>'+Number(month.slice(5))+'월 예상 급여</h2><div class="summary">'+
   '<div><small>예상 기본급</small><strong>'+value(base)+'</strong></div>'+
-  '<div><small>예상 주휴수당</small><strong>'+value(weeklyPay)+'</strong></div>'+
+  (weeklyPay>0?'<div><small>예상 주휴수당</small><strong>'+value(weeklyPay)+'</strong></div>':'')+
   '<div style="grid-column:1/-1"><small>당월 예상 급여 합계 (세전)</small><strong>'+value(total)+'</strong></div></div>'+
   (notice?'<p class="sub">'+esc(notice)+'</p>':'')+'</div>';
 }
 function localEstimate(){
- const title='<div class="panel"><h2>주차별 예상 주휴수당</h2>';
- if(typeof globalThis.petstationStaffPayEstimate!=='function'){
-  return {summary:estimateSummary(null,'주휴수당을 불러올 수 없습니다. 잠시 뒤 새로고침하세요.'),weeks:''};
+ if(supplementMonth(month)){
+  const {total}=calendarEntries(),amount=rate>0?money(total*rate/60):'—';
+  return {summary:'<div class="panel"><h2>'+Number(month.slice(5))+'월 추가 근무</h2><div class="weekrow"><span>미지급 기본급 예상</span><strong>'+amount+'</strong></div><p class="sub">달력에서 추가한 시간만 제출합니다.</p></div>',weeks:''};
  }
+ if(!showWeekly()||typeof globalThis.petstationStaffPayEstimate!=='function')return {summary:estimateSummary(),weeks:''};
+ const title='<div class="panel"><h2>주차별 예상 주휴수당</h2>';
  const rawCarry=qs.get('carryMinutes');
  const carryMinutes=qs.get('carryMonth')===month&&/^\d{1,4}$/.test(rawCarry||'')?Number(rawCarry):null;
  const result=globalThis.petstationStaffPayEstimate({month,today,rate,basis:qs.get('week'),hireDate:qs.get('hire'),
   minutes:vals,previousMinutes:localPrevious(),carryMinutes});
- const notice=result.message||(rate<=0?'시급이 등록되면 예상 급여를 계산할 수 있습니다.':
-  result.rows.some(row=>row.status==='전월 근무시간 확인 필요')?'전월 근무시간 확인이 필요한 주차가 있습니다.':'');
- const weeks=title+result.rows.map(row=>'<div class="weekrow"><div><b>'+row.start.slice(5).replace('-','/')+' ~ '+row.end.slice(5).replace('-','/')+'</b><small>'+hm(row.minutes)+' · '+esc(row.status)+'</small></div><strong>'+(row.amount==null?'—':money(row.amount))+'</strong></div>').join('')+
+ const rows=result.rows.filter(row=>row.amount>0);
+ if(!rows.length)return {summary:estimateSummary(),weeks:''};
+ const weeks=title+rows.map(row=>'<div class="weekrow"><div><b>'+row.start.slice(5).replace('-','/')+' ~ '+row.end.slice(5).replace('-','/')+'</b><small>'+hm(row.minutes)+' · '+esc(row.status)+'</small></div><strong>'+money(row.amount)+'</strong></div>').join('')+
   '<p class="sub">이 기기의 입력시간으로 계산한 예상 금액입니다. 소정근로 조건과 주휴 적용 여부는 관리자가 확인합니다.</p></div>';
- return {summary:estimateSummary(result.weekly,notice),weeks:result.rows.length?weeks:''};
+ return {summary:estimateSummary(result.weekly||0),weeks};
 }
 
-function render(){if(!valid){app.innerHTML='<header><b>PETSTATION</b><small>근무시간</small></header><div class="panel"><h1>직원 전용 달력</h1><p>관리자가 발급한 본인 전용 링크로 접속해주세요.</p></div>';return}const estimate=localEstimate(),currentWeeks=recognizedWeeks(month),cutoff=closedThrough(month);let offset=(new Date(month+'-01T00:00:00Z').getUTCDay()+6)%7,cal=['월','화','수','목','금','토','일'].map(x=>'<div class="weekday">'+x+'</div>').join('')+'<div></div>'.repeat(offset);for(let i=1;i<=vals.length;i++){let v=vals[i-1],d=dt(month,i);cal+='<button class="day '+(v?'has ':'')+(d===today?'today ':'')+(recognizedDay(d,currentWeeks)?'confirmed-week ':'')+(selected===i?'sel':'')+'" '+((d>today||d<=cutoff)?'disabled':'')+' onclick="pick('+i+')"><span>'+i+'</span><small>'+(v?hh(v):'—')+'</small></button>'}let ed=selected?'<div class="edit"><b>'+Number(month.slice(5))+'월 '+selected+'일 근무시간</b><div class="quick">'+[0,240,360,480,540].map(v=>'<button onclick="setMinutes('+v+')">'+(v===0?'휴무':v/60+'시간')+'</button>').join('')+'</div><div class="inputrow"><input id="h" type="number" inputmode="numeric" min="0" max="24" value="'+Math.floor(vals[selected-1]/60)+'">시간<input id="m" type="number" min="0" max="59" inputmode="numeric" value="'+vals[selected-1]%60+'">분<button class="primary" onclick="saveDay()">입력</button></div></div>':'';app.innerHTML='<header><b>PETSTATION</b><small>직원 근무시간</small></header><h1>'+esc(person)+'님</h1><p>'+esc(store)+(rate>0?' · 시급 '+Math.round(rate).toLocaleString('ko-KR')+'원':'')+'</p>'+estimate.summary+'<div class="panel"><div class="month"><button onclick="move(-1)" aria-label="이전 달">‹</button><strong>'+month.slice(0,4)+'년 '+Number(month.slice(5))+'월</strong><button onclick="move(1)" '+(month===current?'disabled':'')+' aria-label="다음 달">›</button></div><div class="calendar">'+cal+'</div>'+ed+'<p class="sub">근무한 날짜를 눌러 휴게시간을 제외한 실근무시간을 입력하세요.</p>'+(cutoff?'<p class="sub">'+esc(cutoff)+'까지 최종 승인되어 수정할 수 없습니다.</p>':'')+'</div><div class="panel"><div class="summary"><div><small>총 근무시간</small><strong>'+hm(vals.reduce((a,b)=>a+b,0))+'</strong></div><div><small>근무일수</small><strong>'+vals.filter(v=>v>0).length+'일</strong></div></div><p class="sub">입력한 시간은 이 기기에 임시 저장됩니다. 한 달 근무를 모두 입력한 뒤 제출하세요.</p></div>'+previousPayment()+registeredHistory()+estimate.weeks+'<div class="notice">제출 완료 화면이 표시되면 정상 접수된 것입니다. 공용 기기를 사용하거나 링크를 다른 사람에게 전달하지 마세요.</div><p class="sub"><button onclick="fallback()" style="padding:6px 10px;font-size:12px">제출이 안 될 때</button></p><div class="foot"><span>월별 한 번 제출</span><button class="primary" onclick="submit()">'+(cutoff?'누락 근무 제출':'근무시간 제출')+'</button></div>'}
+function render(){if(!valid){app.innerHTML='<header><b>PETSTATION</b><small>근무시간</small></header><div class="panel"><h1>직원 전용 달력</h1><p>관리자가 발급한 본인 전용 링크로 접속해주세요.</p></div>';return}const estimate=localEstimate(),currentWeeks=recognizedWeeks(month),cutoff=closedThrough(month),recorded=recordedMinutes(month),late=supplementMonth(month);let offset=(new Date(month+'-01T00:00:00Z').getUTCDay()+6)%7,cal=['월','화','수','목','금','토','일'].map(x=>'<div class="weekday">'+x+'</div>').join('')+'<div></div>'.repeat(offset);for(let i=1;i<=vals.length;i++){let v=recorded?.[i-1]||vals[i-1],d=dt(month,i);cal+='<button class="day '+(v?'has ':'')+(d===today?'today ':'')+(recognizedDay(d,currentWeeks)?'confirmed-week ':'')+(selected===i?'sel':'')+'" '+(!editableDay(month,i)?'disabled':'')+' onclick="pick('+i+')"><span>'+i+'</span><small>'+(v?hh(v):'—')+'</small></button>'}let ed=selected?'<div class="edit"><b>'+Number(month.slice(5))+'월 '+selected+'일 근무시간</b><div class="quick">'+[0,240,360,480,540].map(v=>'<button onclick="setMinutes('+v+')">'+(v===0?'휴무':v/60+'시간')+'</button>').join('')+'</div><div class="inputrow"><input id="h" type="number" inputmode="numeric" min="0" max="24" value="'+Math.floor(vals[selected-1]/60)+'">시간<input id="m" type="number" min="0" max="59" inputmode="numeric" value="'+vals[selected-1]%60+'">분<button class="primary" onclick="saveDay()">입력</button></div></div>':'';app.innerHTML='<header><b>PETSTATION</b><small>직원 근무시간</small></header><h1>'+esc(person)+'님</h1><p>'+esc(store)+(rate>0?' · 시급 '+Math.round(rate).toLocaleString('ko-KR')+'원':'')+'</p>'+estimate.summary+'<div class="panel"><div class="month"><button onclick="move(-1)" aria-label="이전 달">‹</button><strong>'+month.slice(0,4)+'년 '+Number(month.slice(5))+'월</strong><button onclick="move(1)" '+(month===current?'disabled':'')+' aria-label="다음 달">›</button></div><div class="calendar">'+cal+'</div>'+ed+'<p class="sub">근무한 날짜를 눌러 휴게시간을 제외한 실근무시간을 입력하세요.</p>'+(cutoff?'<p class="sub">'+esc(cutoff)+'까지 최종 승인되어 수정할 수 없습니다.</p>':'')+'</div><div class="panel"><div class="summary"><div><small>총 근무시간</small><strong>'+hm(vals.reduce((a,b)=>a+b,0))+'</strong></div><div><small>근무일수</small><strong>'+vals.filter(v=>v>0).length+'일</strong></div></div><p class="sub">매일 입력한 시간은 이 기기에 저장됩니다. 월말에 같은 링크를 열어 한 번 제출하세요.</p></div>'+previousPayment()+registeredHistory()+estimate.weeks+'<div class="notice">제출 완료 화면이 표시되면 정상 접수된 것입니다. 공용 기기를 사용하거나 링크를 다른 사람에게 전달하지 마세요.</div><p class="sub"><button onclick="fallback()" style="padding:6px 10px;font-size:12px">제출이 안 될 때</button></p><div class="foot"><span>'+(late?'날짜별 추가 근무':'매일 입력 · 월말 제출')+'</span><button class="primary" onclick="submit()">'+(late?'추가 근무 제출':'근무시간 제출')+'</button></div>'}
 hydrateLink();
 window.addEventListener('hashchange',hydrateLink);
 window.addEventListener('pageshow',hydrateLink);
+window.addEventListener('focus',hydrateLink);
 </script></body></html>
